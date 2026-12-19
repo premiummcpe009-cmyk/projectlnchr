@@ -1,0 +1,65 @@
+{
+  "launcherName": "LiquidOS Launcher",
+  "theme": "liquid-glass",
+  "gridCols": 4,
+  "gridRows": 6,
+  "clock": {
+    "enabled": true,
+    "spanCols": 4,
+    "spanRows": 2,
+    "format24h": true,
+    "showSeconds": false,
+    "showDate": true,
+    "showGlassCard": true,
+    "greetingText": "",
+    "locationLabel": "Indonesia"
+  },
+  "icon": {
+    "shapePercent": 60,
+    "sizePx": 58,
+    "dockSizePx": 58,
+    "showLabels": true,
+    "showDockLabels": false,
+    "useIconPack": true,
+    "applyMaskToUnmapped": true
+  },
+  "dock": {
+    "count": 4,
+    "showSearchAbove": true,
+    "searchPlaceholder": "Cari aplikasi, web, atau setelan..."
+  },
+  "homePage1": {
+    "iconCount": 8,
+    "rowsFromBottom": 2,
+    "preferredApps": [
+      "whatsapp",
+      "instagram",
+      "telegram",
+      "spotify",
+      "gallery",
+      "file",
+      "clock",
+      "settings"
+    ]
+  },
+  "preferredDockApps": [
+    "phone",
+    "message",
+    "browser",
+    "camera"
+  ],
+  "glass": {
+    "nativeAgslSync": true,
+    "cssBlurPx": 18,
+    "cssSaturate": 1.45,
+    "dockRadiusPx": 32,
+    "searchRadiusPx": 26,
+    "clockRadiusPx": 28,
+    "rimOpacity": 0.42,
+    "surfaceTintAlpha": 0.14
+  },
+  "animations": {
+    "unlockBloom": true,
+    "pageTransitionMs": 280
+  }
+}

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>LiquidOS Launcher</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Main Launcher Viewport -->
+  <div id="launcher-root">
+    <!-- Optional Browser-Only Fallback Wallpaper (hidden on real Android APK because native ImageView draws it) -->
+    <div id="web-wallpaper-fallback"></div>
+
+    <!-- Homescreen Pager (4x6 grid per page) -->
+    <main id="pager-viewport">
+      <div id="pager-track"></div>
+    </main>
+
+    <!-- Page Indicator Dots -->
+    <div id="page-dots" aria-label="Halaman homescreen"></div>
+
+    <!-- ColorOS 16 Search Pill Button (above dock) -->
+    <div id="search-row">
+      <button id="search-pill" class="glass-surface glass-native" data-glass-id="search-pill" data-glass-style="SEARCH" type="button">
+        <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+        </svg>
+        <span id="search-pill-text">Cari</span>
+      </button>
+    </div>
+
+    <!-- Liquid Glass 4-Icon Dock -->
+    <footer id="dock-row">
+      <div id="dock-bar" class="glass-surface glass-native" data-glass-id="dock-bar" data-glass-style="PANEL">
+        <div id="dock-icons"></div>
+      </div>
+    </footer>
+
+    <!-- Dedicated mount point for AI-generated plugins -->
+    <div id="plugin-layer"></div>
+  </div>
+
+  <!-- App Drawer Overlay (Swipe Up / Tap Search) -->
+  <section id="app-drawer" aria-hidden="true">
+    <div class="drawer-backdrop"></div>
+    <div class="drawer-sheet">
+      <div class="drawer-handle-wrap" id="drawer-close-handle">
+        <div class="drawer-handle"></div>
+      </div>
+
+      <div class="drawer-header">
+        <div class="drawer-search-box glass-surface">
+          <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
+          <input id="drawer-search-input" type="search" placeholder="Cari aplikasi atau web..." autocomplete="off" />
+          <button id="drawer-settings-btn" type="button" title="Pengaturan Launcher" aria-label="Pengaturan Launcher">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="drawer-web-action" class="drawer-web-action hidden"></div>
+      <div id="drawer-grid"></div>
+    </div>
+  </section>
+
+  <!-- Launcher Settings Modal (Long-press homescreen or tap gear in drawer) -->
+  <div id="settings-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card glass-surface">
+      <div class="modal-title-row">
+        <h2>LiquidOS Launcher</h2>
+        <button id="settings-close-btn" class="icon-btn" type="button">✕</button>
+      </div>
+      <div class="settings-list">
+        <button class="setting-item" id="btn-native-glass-dialog" type="button">
+          <span>Slider Efek Liquid Glass (AGSL)</span>
+          <span class="chev">›</span>
+        </button>
+        <button class="setting-item" id="btn-toggle-labels" type="button">
+          <span>Tampilkan Label Ikon</span>
+          <span id="val-labels" class="pill-val">Aktif</span>
+        </button>
+        <button class="setting-item" id="btn-toggle-clock-glass" type="button">
+          <span>Panel Kaca Widget Jam</span>
+          <span id="val-clock-glass" class="pill-val">Aktif</span>
+        </button>
+        <button class="setting-item" id="btn-cycle-shape" type="button">
+          <span>Shape Ikon</span>
+          <span id="val-shape" class="pill-val">60%</span>
+        </button>
+        <button class="setting-item" id="btn-toggle-wallpaper" type="button">
+          <span>Sumber Wallpaper</span>
+          <span id="val-wallpaper" class="pill-val">Aset Bawaan</span>
+        </button>
+        <button class="setting-item" id="btn-sys-settings" type="button">
+          <span>Pengaturan Android</span>
+          <span class="chev">›</span>
+        </button>
+        <button class="setting-item" id="btn-reset-layout" type="button">
+          <span>Reset Susunan Awal</span>
+          <span class="chev">↻</span>
+        </button>
+      </div>
+      <p class="modal-hint">Edit bebas tampilan & fitur lewat MT Manager di folder <code>assets/www/</code> tanpa compile ulang.</p>
+    </div>
+  </div>
+
+  <!-- App Long-Press Context Menu -->
+  <div id="app-menu-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card glass-surface compact">
+      <div class="app-menu-head">
+        <img id="app-menu-icon" alt="" />
+        <div>
+          <div id="app-menu-label">Aplikasi</div>
+          <div id="app-menu-pkg">com.example</div>
+        </div>
+      </div>
+      <div class="settings-list">
+        <button class="setting-item" id="btn-app-launch" type="button"><span>Buka Aplikasi</span></button>
+        <button class="setting-item" id="btn-app-info" type="button"><span>Info Aplikasi</span></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
